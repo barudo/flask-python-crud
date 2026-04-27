@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% macro show_errors(field) %}
+    {% for error in field.errors %}
+        <div class="field-error">{{ error }}</div>
+    {% endfor %}
+{% endmacro %}
+
+{% block content %}
+<div class="crud-form">
+    <div class="container gc-container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-label">
+                    <div class="floatL l5"><h1>{{ title }}</h1></div>
+                    <div class="clear"></div>
+                </div>
+                <div class="form-container table-container">
+                    <form action="{% if customer %}{{ url_for('edit', customer_id=customer['id']) }}{% else %}{{ url_for('add') }}{% endif %}" method="post" id="crudForm">
+                        <div class="form-group row">
+                            <label class="col-sm-2 control-label">{{ form.Institution.label.text }}:</label>
+                            <div class="col-sm-4">
+                                {{ form.Institution(class="form-control", id="field-Institution", maxlength="50") }}
+                                {{ show_errors(form.Institution) }}
+                            </div>
+                            <label class="col-sm-2 control-label">{{ form.InvoiceDate.label.text }}:</label>
+                            <div class="col-sm-2">
+                                {{ form.InvoiceDate(class="form-control", id="field-InvoiceDate", maxlength="30") }}
+                                {{ show_errors(form.InvoiceDate) }}
+                            </div>
+                            <div class="col-sm-2"></div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-2 control-label">{{ form.Instructor.label.text }}:</label>
+                            <div class="col-sm-4">
+                                {{ form.Instructor(class="form-control", id="field-Instructor", maxlength="50") }}
+                                {{ show_errors(form.Instructor) }}
+                            </div>
+                            <label class="col-sm-2 control-label">{{ form.InvoiceNumber.label.text }}:</label>
+                            <div class="col-sm-2">
+                                {{ form.InvoiceNumber(class="form-control", id="field-InvoiceNumber", maxlength="20") }}
+                                {{ show_errors(form.InvoiceNumber) }}
+                            </div>
+                            <div class="col-sm-2"></div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-2 control-label">{{ form.Email.label.text }}:</label>
+                            <div class="col-sm-4">
+                                {{ form.Email(class="form-control", id="field-Email", maxlength="50") }}
+                                {{ show_errors(form.Email) }}
+                            </div>
+                            <label class="col-sm-2 control-label">{{ form.AdminKey.label.text }}:</label>
+                            <div class="col-sm-2">
+                                {{ form.AdminKey(class="form-control", id="field-AdminKey", maxlength="20") }}
+                                {{ show_errors(form.AdminKey) }}
+                            </div>
+                            <div class="col-sm-2"></div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-2 control-label">{{ form.Usercode.label.text }}:</label>
+                            <div class="col-sm-2">
+                                {{ form.Usercode(class="form-control", id="field-Usercode", maxlength="20") }}
+                                {{ show_errors(form.Usercode) }}
+                            </div>
+                            <label class="col-sm-2 control-label">{{ form.AdminCount.label.text }}:</label>
+                            <div class="col-sm-2">
+                                {{ form.AdminCount(class="form-control", id="field-AdminCount", maxlength="9") }}
+                                {{ show_errors(form.AdminCount) }}
+                            </div>
+                            <div class="col-sm-4"></div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-2 control-label">{{ form.site_license_checkbox.label.text }}:</label>
+                            <div class="col-sm-1">
+                                {{ form.site_license_checkbox(class="form-control", id="field-site_license_checkbox") }}
+                            </div>
+                            <label class="col-sm-3 control-label">{{ form.site_license_date.label.text }}:</label>
+                            <div class="col-sm-2">
+                                {{ form.site_license_date(class="form-control", id="field-site_license_date", maxlength="30") }}
+                                {{ show_errors(form.site_license_date) }}
+                            </div>
+                            <div class="col-sm-4"></div>
+                        </div>
+
+                        <hr>
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 control-label">{{ form.reflection_checkbox.label.text }}:</label>
+                            <div class="col-sm-1">
+                                {{ form.reflection_checkbox(class="form-control", id="field-reflection_checkbox") }}
+                            </div>
+                            <div class="col-sm-7">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 control-label">{{ form.custom_message_checkbox.label.text }}:</label>
+                            <div class="col-sm-1">
+                                {{ form.custom_message_checkbox(class="form-control", id="field-custom_message_checkbox") }}
+                            </div>
+                            <div class="col-sm-7">
+                                Duis aute irure dolor in reprehenderit in voluptate velit
+                                esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
+                                occaecat cupidatat non proident, sunt anim id est laborum.
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-sm-5"></div>
+                            <div class="col-sm-7">
+                                {{ form.custom_message(cols="40", rows="3") }}
+                                {{ show_errors(form.custom_message) }}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 control-label">{{ form.show_extra_questions.label.text }}:</label>
+                            {% for option in form.show_extra_questions %}
+                                <label class="col-sm-1 control-label">{{ option.label.text }}:</label>
+                                <div class="col-sm-1">
+                                    {{ option(class="form-control") }}
+                                </div>
+                            {% endfor %}
+                            <div class="col-sm-4"></div>
+                            <div class="col-sm-8 offset-sm-4">{{ show_errors(form.show_extra_questions) }}</div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 control-label">{{ form.Q91.label.text }}:</label>
+                            <div class="col-sm-8">
+                                {{ form.Q91(class="form-control", id="field-Q91", size="100", maxlength="200") }}
+                                {{ show_errors(form.Q91) }}
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-sm-4 control-label">{{ form.Q92.label.text }}:</label>
+                            <div class="col-sm-8">
+                                {{ form.Q92(class="form-control", id="field-Q92", size="100", maxlength="200") }}
+                                {{ show_errors(form.Q92) }}
+                            </div>
+                        </div>
+
+                        {{ form.WebID(type="hidden") }}
+
+                        <hr>
+
+                        <div class="form-group gcrud-form-group">
+                            <div class="col-sm-offset-3 col-sm-7">
+                                <button class="btn btn-secondary btn-success b10" type="submit" id="form-button-save">
+                                    <i class="el el-ok"></i> {% if customer %}Update changes{% else %}Save{% endif %}
+                                </button>
+                                <a class="btn btn-info b10" href="{{ url_for('browse') }}">
+                                    <i class="el el-return-key"></i> Go back to list
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+
+                    {% if customer %}
+                        <hr>
+                        <form action="{{ url_for('delete', customer_id=customer['id']) }}" method="post">
+                            <button type="submit" class="btn btn-outline-dark">
+                                <i class="el el-remove text-danger"></i>
+                                <span class="text-danger">Delete</span>
+                            </button>
+                        </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="crud-form">
+    <div class="container gc-container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-label">
+                    <div class="floatL l5"><h1>Search</h1></div>
+                    <div class="clear"></div>
+                </div>
+                <div class="form-container table-container">
+                    <form action="{{ url_for('search') }}" method="post" id="crudForm">
+                        <div class="form-group Institution_form_group row">
+                            <label class="col-sm-3 control-label">{{ form.Institution.label.text }}:</label>
+                            <div class="col-sm-9">
+                                {{ form.Institution(class="form-control", id="field-Institution", maxlength="50") }}
+                                {% for error in form.Institution.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="form-group InvoiceNumber_form_group row">
+                            <label class="col-sm-3 control-label">{{ form.InvoiceNumber.label.text }}:</label>
+                            <div class="col-sm-9">
+                                {{ form.InvoiceNumber(class="form-control", id="field-InvoiceNumber", maxlength="50") }}
+                                {% for error in form.InvoiceNumber.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="form-group Instructor_form_group row">
+                            <label class="col-sm-3 control-label">{{ form.Instructor.label.text }}:</label>
+                            <div class="col-sm-9">
+                                {{ form.Instructor(class="form-control", id="field-Instructor", maxlength="50") }}
+                                {% for error in form.Instructor.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="form-group Key_form_group row">
+                            <label class="col-sm-3 control-label">{{ form.AdminKey.label.text }}:</label>
+                            <div class="col-sm-9">
+                                {{ form.AdminKey(class="form-control", id="field-AdminKey", maxlength="50") }}
+                                {% for error in form.AdminKey.errors %}
+                                    <div class="field-error">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="form-group gcrud-form-group">
+                            <div class="col-sm-offset-3 col-sm-7">
+                                <button class="btn btn-secondary btn-success b10" type="submit" id="form-button-save">
+                                    <i class="el el-ok"></i> Search Records
+                                </button>
+                                <br>
+                                <hr>
+                                <a href="{{ url_for('browse') }}" title="Browse All Records" class="btn btn-info b10" id="form-button-browse">
+                                    <i class="el el-ok"></i> Browse All Records
+                                </a>
+                                <br>
+                                <a href="{{ url_for('add') }}" title="Add Record" class="btn btn-info b10" id="form-button-add">
+                                    <i class="el el-ok"></i> Add Record
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

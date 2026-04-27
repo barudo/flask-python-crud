@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/newtab.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/plugins/chosen/chosen.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/bootstrap/bootstrap.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/elusive-icons/elusive-icons.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/common.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/list.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/general.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/add-edit-form.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap-v4/css/main.css') }}" type="text/css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<style>
+    @media (min-width: 576px) {
+        .container .scroll-if-required { max-width: 540px; width: 540px; }
+    }
+    @media (min-width: 768px) {
+        .container .scroll-if-required { max-width: 720px; width: 720px; }
+    }
+    @media (min-width: 992px) {
+        .container .scroll-if-required { max-width: 968px; width: 968px; }
+    }
+    @media (min-width: 1200px) {
+        .container .scroll-if-required { width: 1168px; max-width: 1168px; }
+    }
+    .field-error { color: #a94442; font-size: 0.9rem; margin-top: 4px; }
+    .flash-message { margin: 15px 0; }
+</style>
+<br>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="container gc-container">
+            {% for message in messages %}
+                <div class="alert alert-success flash-message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% block content %}{% endblock %}
+</body>
+</html>

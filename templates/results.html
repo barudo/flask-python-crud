@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid gc-container">
+    <div class="row">
+        <div class="table-section">
+            <div class="table-label">
+                <div class="floatL l5"><h1>{{ title }}</h1></div>
+                <div class="clear"></div>
+            </div>
+            <div class="table-container">
+                <div class="header-tools">
+                    <div class="floatL t5">
+                        <a class="btn btn-default btn-outline-dark" href="{{ url_for('add') }}">
+                            <i class="el el-plus"></i> &nbsp; Add Record
+                        </a>
+                        <a class="btn btn-default btn-outline-dark" href="{{ url_for('index') }}">
+                            <i class="el el-search"></i> &nbsp; Search
+                        </a>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+
+                <div class="scroll-if-required">
+                    <table class="table table-bordered grocery-crud-table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Edit Record</th>
+                                <th>Invoice Number</th>
+                                <th>Institution</th>
+                                <th>Instructor Key</th>
+                                <th>Instructor</th>
+                                <th>Count</th>
+                                <th>Invoice Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in customers %}
+                                <tr>
+                                    <td>
+                                        <div class="only-desktops" style="white-space: nowrap">
+                                            <a class="btn btn-default btn-outline-dark" href="{{ url_for('edit', customer_id=customer['id']) }}">
+                                                <i class="el el-pencil"></i> Edit
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <td>{{ customer["InvoiceNumber"] }}</td>
+                                    <td>{{ customer["Institution"] }}</td>
+                                    <td>{{ customer["AdminKey"] }}</td>
+                                    <td>{{ customer["Instructor"] }}</td>
+                                    <td>{{ customer["AdminCount"] }}</td>
+                                    <td>{{ customer["InvoiceDate"] }}</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="7">No records found.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="footer-tools">
+                    <div class="floatR r10 displaying-paging-items">
+                        Displaying <span class="paging-starts">{{ 1 if total_count else 0 }}</span>
+                        to <span class="paging-ends">{{ total_count }}</span>
+                        of <span class="current-total-results">{{ total_count }}</span> items
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
