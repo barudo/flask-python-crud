@@ -16,7 +16,7 @@
                     <div class="clear"></div>
                 </div>
                 <div class="form-container table-container">
-                    <form action="{% if customer %}{{ url_for('edit', customer_id=customer['id']) }}{% else %}{{ url_for('add') }}{% endif %}" method="post" id="crudForm">
+                    <form action="{% if customer %}{{ url_for('edit', customer_id=customer['id']) }}{% else %}{{ url_for('add') }}{% endif %}" method="post" id="crudForm" novalidate>
                         <div class="form-group row">
                             <label class="col-sm-2 control-label">{{ form.Institution.label.text }}:</label>
                             <div class="col-sm-4">
